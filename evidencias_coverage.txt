@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: /mnt/data/loja_verde_pas_efc1
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.13.0, cov-7.0.0, Faker-40.1.2, ddtrace-4.4.0, json-report-1.5.0, metadata-3.1.1, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 22 items
+
+tests/extensions/test_required_extensions.py ....                        [ 18%]
+tests/golden_master/test_refactored_behavior.py .........                [ 59%]
+tests/integration/test_sqlite_repository.py .                            [ 63%]
+tests/unit/test_repository_and_services.py ....                          [ 81%]
+tests/unit/test_strategies_and_observers.py ....                         [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                          Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------------
+src/__init__.py                                   0      0      0      0   100%
+src/composition.py                               31      0      0      0   100%
+src/events/__init__.py                            0      0      0      0   100%
+src/events/order_event.py                        14      0      0      0   100%
+src/extensions/__init__.py                        0      0      0      0   100%
+src/extensions/extended_composition.py           27      0      0      0   100%
+src/facade.py                                    32      2      0      0    94%   24, 54
+src/factories/__init__.py                         0      0      0      0   100%
+src/factories/order_factory.py                   19      0      0      0   100%
+src/main.py                                      11     11      2      0     0%   1-17
+src/models/__init__.py                            0      0      0      0   100%
+src/models/order.py                              15      0      0      0   100%
+src/models/order_item.py                         16      0      0      0   100%
+src/observers/__init__.py                         0      0      0      0   100%
+src/observers/account_manager_observer.py         7      0      2      0   100%
+src/observers/email_observer.py                   7      0      2      1    89%   9->exit
+src/observers/loyalty_observer.py                12      0      6      0   100%
+src/observers/notification_observer.py           10      0      2      0   100%
+src/observers/sms_observer.py                    11      0      6      0   100%
+src/observers/whatsapp_observer.py                7      0      2      1    89%   9->exit
+src/repositories/__init__.py                      0      0      0      0   100%
+src/repositories/fake_order_repository.py        24      0      2      1    96%   29->exit
+src/repositories/interfaces.py                    4      0      0      0   100%
+src/repositories/sqlite_order_repository.py      48      1      2      1    96%   37
+src/services/__init__.py                          0      0      0      0   100%
+src/services/order_service.py                    56      2     12      3    93%   46, 73, 79->exit
+src/services/payment_service.py                  21      0      8      0   100%
+src/services/report_service.py                   42      0     10      0   100%
+src/services/stock_service.py                    12      0      2      0   100%
+src/strategies/__init__.py                        0      0      0      0   100%
+src/strategies/crypto_payment_strategy.py        10      0      2      0   100%
+src/strategies/discount_strategy.py              25      0      0      0   100%
+src/strategies/payment_strategy.py               27      2      6      2    88%   34, 41
+src/strategies/volume_discount_strategy.py        8      0      0      0   100%
+src/validators/__init__.py                        0      0      0      0   100%
+src/validators/order_validator.py                28      1      8      1    94%   37
+-----------------------------------------------------------------------------------------
+TOTAL                                           524     19     74     10    95%
+============================== 22 passed in 0.32s ==============================

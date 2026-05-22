@@ -1,0 +1,5 @@
+fe86b8a (HEAD -> master, tag: sprint-2) feat(discount): add progressive volume discount extension
+f2fb229 feat(notification): add WhatsApp observer channel
+63ef11d feat(payment): add cryptocurrency strategy with two percent fee
+7afacee (tag: sprint-1) refactor: split legacy system into SOLID layers and GoF patterns
+9fc529b (tag: sprint-0) test: add golden master tests for legacy behavior
