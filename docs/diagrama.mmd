@@ -1,0 +1,51 @@
+classDiagram
+    class Order {
+        +int id
+        +str customer_name
+        +str customer_type
+        +list items
+        +float total
+        +str status
+    }
+    class OrderItem {
+        +str name
+        +float price
+        +int quantity
+        +str discount_type
+        +subtotal() float
+    }
+    class OrderRepository {
+        <<interface>>
+        +save(Order) int
+        +find_by_id(int) Order
+        +find_by_customer(str) list
+        +find_all() list
+        +update_status(int, str) void
+    }
+    class SQLiteOrderRepository
+    class OrderService
+    class PaymentService
+    class ReportService
+    class DiscountStrategy {
+        <<interface>>
+    }
+    class PaymentStrategy {
+        <<interface>>
+    }
+    class NotificationObserver {
+        <<interface>>
+    }
+    class NotificationPublisher
+    class OrderFactory {
+        <<interface>>
+    }
+    OrderRepository <|.. SQLiteOrderRepository
+    OrderService --> OrderRepository
+    OrderService --> NotificationPublisher
+    OrderService --> DiscountStrategy
+    OrderService --> OrderFactory
+    PaymentService --> PaymentStrategy
+    PaymentService --> OrderService
+    ReportService --> OrderRepository
+    NotificationPublisher --> NotificationObserver
+    Order --> OrderItem
